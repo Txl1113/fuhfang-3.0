@@ -1,0 +1,16 @@
+{
+  "name": "福方疊吉",
+  "short_name": "福方疊吉",
+  "description": "給長輩的松木積木桌遊，可離線展示與玩配對小遊戲。",
+  "lang": "zh-Hant",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F7F4EC",
+  "theme_color": "#F7F4EC",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"}
+  ]
+}

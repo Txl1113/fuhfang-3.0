@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>福方疊吉</title>
+<meta name="description" content="福方疊吉：給長輩的松木積木桌遊，附離線可玩的字配對小遊戲。">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="福方疊吉">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#F7F4EC">
+<style>
+:root{
+  --cream:#F7F4EC; --ink:#4A3A2E; --muted:#7A6A5C;
+  --green:#41B895; --green-soft:#D8EFE4;
+  --yellow:#F5CD6B; --yellow-soft:#FBEBC2;
+  --red:#EB5A58; --orange:#EE9235; --brown:#98694A;
+  --pine:#EFD9A8; --pine-edge:#D7BC85;
+  --font-display:"Huninn","jf-openhuninn","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;
+  --font-body:"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{background:var(--cream);color:var(--ink);font-family:var(--font-body);line-height:1.75;font-size:17px;padding-bottom:env(safe-area-inset-bottom)}
+img{max-width:100%;height:auto;display:block}
+h1,h2,h3{font-family:var(--font-display);font-weight:400;text-wrap:balance;line-height:1.3}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.wrap{width:min(1080px,100% - 32px);margin-inline:auto}
+.sec-head{max-width:36em;margin-bottom:32px}
+.sec-head h2{font-size:clamp(30px,5vw,44px);color:var(--brown)}
+.sec-head p{color:var(--muted);margin-top:8px}
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add("js")</script>
+
+<header>
+<div class="topbar"><div class="wrap"><nav class="nav" aria-label="章節">
+      <img src="logo.png" alt="福方疊吉">
+      <ul>
+        <li><a href="#game">玩玩看</a></li>
+        <li><a href="#box">一盒福氣</a></li>
+        <li><a href="#steps">疊吉三步</a></li>
+        <li><a href="#scenes">一起玩</a></li>
+      </ul>
+    </nav></div></div>
+<style>
+.topbar{position:sticky;top:0;z-index:50;background:rgba(247,244,236,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(74,58,46,.08);padding-top:env(safe-area-inset-top)}
+.hero{position:relative;overflow:hidden;padding:36px 0 64px;background:var(--cream)}
+.hero .wrap{position:relative;z-index:1}
+.aurora{position:absolute;inset:0;overflow:hidden;pointer-events:none;-webkit-mask-image:linear-gradient(to bottom,#000 62%,transparent 100%);mask-image:linear-gradient(to bottom,#000 62%,transparent 100%)}
+.aurora i{position:absolute;border-radius:50%;will-change:transform}
+.aurora .b1{width:62%;aspect-ratio:1;right:-14%;top:-38%;background:radial-gradient(circle,rgba(65,184,149,.85),rgba(65,184,149,0) 68%);animation:d1 13s ease-in-out infinite alternate}
+.aurora .b2{width:58%;aspect-ratio:1;left:-14%;bottom:-48%;background:radial-gradient(circle,rgba(245,205,107,.95),rgba(245,205,107,0) 68%);animation:d2 16s ease-in-out infinite alternate}
+.aurora .b3{width:40%;aspect-ratio:1;left:34%;top:-26%;background:radial-gradient(circle,rgba(238,146,53,.45),rgba(238,146,53,0) 68%);animation:d3 19s ease-in-out infinite alternate}
+.aurora .b4{width:34%;aspect-ratio:1;right:12%;bottom:-30%;background:radial-gradient(circle,rgba(235,90,88,.28),rgba(235,90,88,0) 68%);animation:d4 22s ease-in-out infinite alternate}
+@keyframes d1{to{transform:translate(-16%,18%) scale(1.15)}}
+@keyframes d2{to{transform:translate(22%,-14%) scale(1.2)}}
+@keyframes d3{to{transform:translate(-30%,26%) scale(.9)}}
+@keyframes d4{to{transform:translate(-26%,-20%) scale(1.25)}}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px 0}
+.nav img{height:30px;width:auto}
+.nav ul{display:flex;gap:20px;list-style:none;padding:0;font-size:15px}
+.nav a{text-decoration:none;padding:8px 4px;border-bottom:2px solid transparent;display:inline-block}
+.nav a:hover{border-color:var(--orange)}
+.hero-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(40px,7vw,72px);color:var(--orange);letter-spacing:.04em}
+.hero .sub{font-family:var(--font-display);font-size:clamp(20px,3vw,26px);color:var(--green);margin:8px 0 20px}
+.hero p{max-width:30em;color:var(--muted)}
+.cta{display:inline-block;margin-top:28px;padding:14px 30px;border-radius:999px;background:var(--orange);color:#fff;text-decoration:none;font-weight:700;font-size:18px}
+.cta:active{background:#d97e22}
+.hero figure{border-radius:20px 0 20px 0;overflow:hidden;box-shadow:0 18px 40px rgba(74,58,46,.15);aspect-ratio:1152/738}
+.hero figure img{width:100%;height:100%;object-fit:cover}
+@media (max-width:760px){.hero-grid{grid-template-columns:1fr}.nav ul{gap:12px;font-size:14px}}
+</style>
+<div class="hero">
+  <div class="aurora" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i></div>
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <h1>福方疊吉</h1>
+        <p class="sub">動手・動腦・一起玩</p>
+        <p>給長輩的松木積木桌遊。翻開積木，找到另一半，把吉祥話拼完整，再用透光的壓克力疊高。</p>
+        <a class="cta" href="#game">玩玩看</a>
+      </div>
+      <figure><img src="scene-blocks.jpg" width="1152" height="738" alt="長輩的手拿起一塊刻有吉祥字的松木積木，桌上排著其他積木和竹盤"></figure>
+    </div>
+  </div>
+</div>
+</header>
+
+<main>
+
+<section id="game">
+<style>
+#game{--gw:880px;padding:64px 0;background:linear-gradient(180deg,var(--cream),var(--green-soft) 60%,var(--cream))}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+.score{font-family:var(--font-display);font-size:22px;color:var(--brown)}
+.score b{color:var(--orange);font-weight:400}
+.btn{font:inherit;font-weight:700;font-size:16px;border:0;border-radius:999px;padding:10px 22px;background:#fff;color:var(--brown);box-shadow:0 0 0 2px var(--yellow) inset;cursor:pointer}
+.btn:active{background:var(--yellow-soft)}
+.bar,.board,.tray-wrap,.toast,.done{max-width:var(--gw);margin-inline:auto}
+#game.picmode{--gw:760px}
+.bar{flex-wrap:wrap}
+.seg{display:flex;background:#fff;border-radius:999px;padding:4px;box-shadow:0 0 0 2px var(--yellow) inset}
+.seg button{font:inherit;font-weight:700;font-size:16px;border:0;background:transparent;color:var(--brown);padding:8px 20px;border-radius:999px;cursor:pointer}
+.seg button.on{background:var(--orange);color:#fff}
+.block.pic{aspect-ratio:1/2.02;padding:7px;font-size:0}
+.block.pic img{width:100%;height:100%;object-fit:cover;border-radius:11px;pointer-events:none;-webkit-user-drag:none;box-shadow:0 0 0 2px rgba(255,255,255,.5) inset}
+.chip.pc{padding:7px}
+.mini{display:flex;height:96px;border-radius:8px;overflow:hidden;box-shadow:0 0 0 3px #fff}
+.mini img{height:100%;width:auto;display:block}
+.board{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(10px,2.4vw,22px);touch-action:none;user-select:none;-webkit-user-select:none}
+.block{position:relative;aspect-ratio:3/4;border-radius:18px;display:grid;place-items:center;cursor:grab;
+  background:repeating-linear-gradient(100deg,rgba(150,110,50,.05) 0 3px,transparent 3px 9px),var(--pine);
+  box-shadow:0 7px 0 var(--pine-edge),0 14px 22px rgba(74,58,46,.18);
+  font-family:var(--font-display);font-size:clamp(34px,6vw,60px);color:#B58B52;line-height:1;
+  text-shadow:0 2px 0 rgba(255,255,255,.55),0 -1px 0 rgba(90,60,20,.25);
+  touch-action:none;transition:transform .2s,box-shadow .2s,opacity .25s;will-change:transform}
+.block.sel{box-shadow:0 7px 0 var(--pine-edge),0 0 0 5px var(--orange),0 14px 22px rgba(74,58,46,.18);transform:translateY(-4px)}
+.block.drag{transition:none;z-index:20;cursor:grabbing;box-shadow:0 7px 0 var(--pine-edge),0 24px 34px rgba(74,58,46,.3)}
+.block.hint{animation:glow .9s 3}
+@keyframes glow{50%{box-shadow:0 7px 0 var(--pine-edge),0 0 0 6px var(--green);transform:translateY(-6px)}}
+.block.over{box-shadow:0 7px 0 var(--pine-edge),0 0 0 5px var(--green)}
+.block.gone{visibility:hidden}
+.block.shake{animation:shake .4s}
+@keyframes shake{20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.tray-wrap{margin-top:28px;border-radius:12px 12px 20px 20px;padding:14px 18px 18px;background:linear-gradient(180deg,#F1B890,#EBA67B);box-shadow:0 0 0 6px #E3A070 inset}
+.tray-label{font-family:var(--font-display);color:#7a4a2a;font-size:18px;margin-bottom:8px}
+.tray{min-height:76px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.tray .hint{color:#7a4a2a;font-size:15px;opacity:.85}
+.chip{display:flex;align-items:center;gap:10px;background:var(--pine);border-radius:12px;padding:8px 16px 8px 12px;box-shadow:0 4px 0 var(--pine-edge);animation:pop .4s}
+.chip i{width:18px;height:28px;border-radius:5px;background:var(--c);opacity:.85;box-shadow:inset 0 0 0 2px rgba(255,255,255,.55)}
+.chip span{font-family:var(--font-display);font-size:30px;color:#B58B52;text-shadow:0 2px 0 rgba(255,255,255,.55);letter-spacing:.1em}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+.toast{min-height:30px;margin-top:14px;text-align:center;color:var(--brown);font-weight:700}
+.done{display:none;margin-top:20px;background:#fff;border-radius:20px;padding:24px;gap:20px;grid-template-columns:1fr 1fr;align-items:center}
+.done.show{display:grid}
+.done h3{font-size:28px;color:var(--orange)}
+.done p{color:var(--muted);margin:6px 0 14px}
+.done figure{border-radius:14px;overflow:hidden}
+@media (max-width:700px){.board{grid-template-columns:repeat(4,1fr)}}
+@media (max-width:560px){.done{grid-template-columns:1fr}}
+</style>
+<div class="wrap">
+  <div class="rv sec-head">
+    <h2>玩玩看</h2>
+    <p id="rule">每塊積木只有一個字。找到能組成吉祥話的另一塊，把它拖過去，或是依序點兩塊。拼對的會放進竹盤。</p>
+  </div>
+  <div class="bar">
+    <div class="score" aria-live="polite">已拼好 <b id="count">0</b> / 6</div>
+    <div class="seg" role="group" aria-label="配對方式"><button id="m-text" class="on" type="button" aria-pressed="true">字配對</button><button id="m-pic" type="button" aria-pressed="false">圖配對</button></div>
+    <div style="display:flex;gap:10px"><button class="btn" id="hint" type="button">提示</button><button class="btn" id="reset" type="button">重新開始</button></div>
+  </div>
+  <div class="board" id="board" aria-label="積木"></div>
+  <div class="tray-wrap">
+    <div class="tray-label">竹盤</div>
+    <div class="tray" id="tray"><span class="hint">拼好的會放在這裡</span></div>
+  </div>
+  <div class="toast" id="toast" aria-live="polite"></div>
+  <div class="done" id="done">
+    <div>
+      <h3 id="doneTitle">六款吉祥話，全部拼好了</h3>
+      <p>接下來，拿起壓克力，在別的桌面疊高。</p>
+      <button class="btn" id="again" type="button">再玩一次</button>
+    </div>
+    <figure><img src="scene-acrylic.jpg" width="1152" height="738" alt="長輩把配對好的積木排在竹盤旁，另一手拿著彩色壓克力"></figure>
+  </div>
+</div>
+</section>
+
+<section id="box">
+<style>
+#box{padding:72px 0}
+.items{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.item{border-radius:20px;padding:24px 20px;display:flex;flex-direction:column;gap:6px;min-height:200px}
+.item:nth-child(odd){background:var(--green-soft)}
+.item:nth-child(even){background:var(--yellow-soft)}
+.item .count{font-family:var(--font-display);font-size:44px;line-height:1;color:var(--orange)}
+.item .count small{font-size:16px;color:var(--muted);margin-left:4px}
+.item h3{font-size:22px;margin-top:6px}
+.item p{font-size:15px;color:var(--muted)}
+.tag{margin-top:auto;display:inline-block;align-self:flex-start;font-size:14px;font-weight:700;background:#fff;border-radius:999px;padding:2px 14px}
+.chips{margin-top:40px;border-radius:20px;background:#fff;padding:28px;display:grid;gap:16px}
+.chips h3{font-size:20px}
+.chip-row{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.achip{border-radius:14px;padding:14px 8px;text-align:center;color:#fff;font-family:var(--font-display);font-size:22px;line-height:1.3}
+.achip b{display:block;font-family:var(--font-body);font-size:14px;font-weight:700;opacity:.95}
+.c1{background:var(--red)}.c2{background:var(--orange)}.c3{background:#E9A93A}.c4{background:var(--green)}.c5{background:#4FA3C9}.c6{background:var(--brown)}
+.note{font-size:14px;color:var(--muted)}
+@media (max-width:860px){.items{grid-template-columns:repeat(2,1fr)}.chip-row{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:440px){.items{grid-template-columns:1fr}}
+</style>
+<div class="wrap">
+  <div class="rv sec-head">
+    <h2>一盒福氣</h2>
+    <p>打開竹盒，所有東西都在裡面。</p>
+  </div>
+  <div class="rv items">
+    <article class="item"><div class="count">12<small>塊</small></div><h3>松木積木</h3><p>背面的圖案或字只有一半，等你找到另一半。</p><span class="tag">圓角好握</span></article>
+    <article class="item"><div class="count">21<small>片</small></div><h3>壓克力</h3><p>六款吉祥話，顏色鮮明，光線能穿過去。</p><span class="tag">透光彩色</span></article>
+    <article class="item"><div class="count">1<small>個</small></div><h3>小竹盤</h3><p>配對好的積木放進去，不容易被碰亂。</p><span class="tag">固定積木</span></article>
+    <article class="item"><div class="count">1<small>個</small></div><h3>竹盒</h3><p>含盒蓋，玩完整套收進去。</p><span class="tag">含蓋收納</span></article>
+  </div>
+  <div class="rv chips">
+    <h3>21 片壓克力，六款吉祥話</h3>
+    <div class="chip-row">
+      <div class="achip c1">吉祥<b>×2</b></div>
+      <div class="achip c2">平安<b>×4</b></div>
+      <div class="achip c3">富貴<b>×4</b></div>
+      <div class="achip c4">長青<b>×3</b></div>
+      <div class="achip c5">如意<b>×2</b></div>
+      <div class="achip c6">康泰<b>×6</b></div>
+    </div>
+    <p class="note">壓克力的數量依款式不同，合計 21 片。</p>
+  </div>
+  <figure class="rv" style="margin-top:40px;border-radius:0 20px 0 20px;overflow:hidden;aspect-ratio:1152/737">
+    <img style="width:100%;height:100%;object-fit:cover" src="scene-box.jpg" width="1152" height="737" alt="長輩打開竹盒，盒內整齊放著六塊松木積木">
+  </figure>
+</div>
+</section>
+
+<section id="steps">
+<style>
+#steps{padding:72px 0;background:linear-gradient(180deg,var(--green-soft),var(--cream))}
+.step-list{display:grid;gap:20px;list-style:none;padding:0}
+.step{display:grid;grid-template-columns:96px 1fr;gap:20px;align-items:start;background:#fff;border-radius:20px;padding:24px 28px}
+.step .num{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;font-family:var(--font-display);font-size:36px;color:#fff}
+.step:nth-child(1) .num{background:var(--red)}
+.step:nth-child(2) .num{background:var(--orange)}
+.step:nth-child(3) .num{background:var(--green)}
+.step h3{font-size:26px;margin-bottom:4px}
+.step p{color:var(--muted)}
+.step ul{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+.step li{padding-left:18px;position:relative}
+.step li::before{content:"";position:absolute;left:0;top:.75em;width:8px;height:8px;border-radius:50%;background:var(--yellow)}
+@media (max-width:560px){.step{grid-template-columns:1fr;padding:20px}.step .num{width:56px;height:56px;font-size:28px}}
+</style>
+<div class="wrap">
+  <div class="rv sec-head">
+    <h2>疊吉三步</h2>
+    <p>沒有輸贏，慢慢玩，大家一起想。</p>
+  </div>
+  <ol class="rv step-list">
+    <li class="step"><div class="num" aria-hidden="true">1</div><div><h3>打亂積木</h3><p>積木背面的圖案或字只有一半，先把 12 塊積木打亂。</p></div></li>
+    <li class="step"><div class="num" aria-hidden="true">2</div><div><h3>找另一半，放進竹盤</h3><ul><li>圖配對：拼出完整圖案</li><li>字配對：吉＋祥＝吉祥</li><li>配對好就放進竹盤固定</li></ul></div></li>
+    <li class="step"><div class="num" aria-hidden="true">3</div><div><h3>疊上壓克力</h3><p>拿起壓克力，在別的桌面疊高。</p></div></li>
+  </ol>
+</div>
+</section>
+
+<section id="scenes">
+<style>
+#scenes{padding:72px 0}
+.gal{position:relative}
+.track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:4px}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 min(86%,760px);min-width:0;scroll-snap-align:center;margin:0;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 12px 30px rgba(74,58,46,.12);cursor:zoom-in}
+.slide .ph{aspect-ratio:1152/738;background:var(--pine)}
+.slide img{width:100%;height:100%;object-fit:cover}
+.slide figcaption{padding:14px 18px 16px}
+.slide h3{font-size:20px;color:var(--brown)}
+.slide p{font-size:15px;color:var(--muted)}
+.gbtn{position:absolute;top:calc(50% - 40px);width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:var(--brown);font-size:22px;box-shadow:0 4px 14px rgba(74,58,46,.25);cursor:pointer;z-index:2}
+.gbtn.p{left:8px}.gbtn.n{right:8px}
+.dots{display:flex;justify-content:center;gap:8px;margin-top:14px}
+.dots i{width:9px;height:9px;border-radius:50%;background:var(--pine-edge);opacity:.5;transition:all .2s}
+.dots i.on{background:var(--orange);opacity:1;width:22px;border-radius:5px}
+.lb{display:none;position:fixed;inset:0;background:rgba(40,30,22,.86);z-index:100;align-items:center;justify-content:center;padding:20px;cursor:zoom-out}
+.lb.show{display:flex}
+.lb img{max-width:100%;max-height:100%;width:auto;height:auto;border-radius:14px}
+</style>
+<div class="wrap">
+  <div class="sec-head rv">
+    <h2>一起玩</h2>
+    <p>動手摸一摸，動腦想一想，旁邊有家人一起笑。左右滑動看更多，點圖片可以放大。</p>
+  </div>
+  <div class="gal rv">
+    <button class="gbtn p" id="gp" type="button" aria-label="上一張">‹</button>
+    <button class="gbtn n" id="gn" type="button" aria-label="下一張">›</button>
+    <div class="track" id="track">
+      <figure class="slide"><div class="ph"><img src="scene-blocks.jpg" width="1152" height="738" alt="長輩拿起刻有吉祥字的松木積木"></div><figcaption><h3>翻開積木</h3><p>每塊積木刻著一個字，找到能湊成吉祥話的另一半。</p></figcaption></figure>
+      <figure class="slide"><div class="ph"><img src="scene-acrylic.jpg" width="1152" height="738" alt="長輩排好積木並拿起彩色壓克力"></div><figcaption><h3>配對與堆疊</h3><p>配對好的積木放進竹盤，壓克力拿去別處疊高。</p></figcaption></figure>
+      <figure class="slide"><div class="ph"><img src="scene-tray.jpg" width="1152" height="738" alt="桌上的小竹盤、松木積木和彩色壓克力"></div><figcaption><h3>松木與壓克力</h3><p>松木紋路細緻，壓克力讓光線穿過，顏色一目了然。</p></figcaption></figure>
+      <figure class="slide"><div class="ph"><img src="scene-box.jpg" width="1152" height="737" alt="長輩打開竹盒，盒內整齊放著積木"></div><figcaption><h3>一盒收好</h3><p>含蓋竹盒，玩完整套收進去。</p></figcaption></figure>
+    </div>
+    <div class="dots" id="dots"></div>
+  </div>
+</div>
+<div class="lb" id="lb" role="dialog" aria-label="放大圖片"><img id="lbimg" alt=""></div>
+</section>
+
+</main>
+
+<footer>
+<style>
+footer{padding:48px 0 56px;background:radial-gradient(50% 120% at 0% 100%,rgba(245,205,107,.5),transparent 70%),var(--cream);text-align:center}
+footer img{height:36px;width:auto;margin:0 auto 12px}
+footer p{font-size:14px;color:var(--muted)}
+footer .ig{display:inline-block;margin-top:6px;padding:8px 20px;border-radius:999px;background:#fff;color:var(--brown);font-weight:700;font-size:16px;text-decoration:none;box-shadow:0 0 0 2px var(--yellow) inset}
+</style>
+<div class="wrap">
+  <img src="logo.png" alt="福方疊吉">
+  <p>動手・動腦・一起玩</p>
+  <p><a class="ig" href="https://www.instagram.com/ffs._./" target="_blank" rel="noopener">Instagram　@ffs._.</a></p>
+</div>
+</footer>
+
+<script>
+(function(){
+  var PAIRS=[
+    {a:'吉',b:'祥',w:'吉祥',c:'#EB5A58'},
+    {a:'平',b:'安',w:'平安',c:'#EE9235'},
+    {a:'富',b:'貴',w:'富貴',c:'#E9A93A'},
+    {a:'長',b:'青',w:'長青',c:'#41B895'},
+    {a:'如',b:'意',w:'如意',c:'#4FA3C9'},
+    {a:'康',b:'泰',w:'康泰',c:'#98694A'}
+  ];
+  var board=document.getElementById('board'), tray=document.getElementById('tray');
+  var countEl=document.getElementById('count'), toast=document.getElementById('toast');
+  var done=document.getElementById('done');
+  var blocks=[], selected=null, matched=0, resetTimer=null, toastTimer=null, mode='text';
+  var PICS=['a','b','c','d','e','f'];
+  var gameSec=document.getElementById('game');
+
+  function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+  function say(t){toast.textContent=t;clearTimeout(toastTimer);toastTimer=setTimeout(function(){toast.textContent=''},2600)}
+
+  function start(){
+    clearTimeout(resetTimer);
+    board.innerHTML='';blocks=[];selected=null;matched=0;countEl.textContent='0';
+    tray.innerHTML='<span class="hint">拼好的會放在這裡</span>';
+    done.classList.remove('show');toast.textContent='';
+    var items=[];
+    if(mode==='pic'){PICS.forEach(function(k,i){items.push({pic:k,side:'l',p:i});items.push({pic:k,side:'r',p:i})})}
+    else{PAIRS.forEach(function(p,i){items.push({ch:p.a,p:i});items.push({ch:p.b,p:i})})}
+    gameSec.classList.toggle('picmode',mode==='pic');
+    document.getElementById('rule').textContent=mode==='pic'
+      ?'每塊積木只有半個圖案。找到另一半，把它拖過去，或是依序點兩塊，拼成完整的圖案。拼對的會放進竹盤。'
+      :'每塊積木只有一個字。找到能組成吉祥話的另一塊，把它拖過去，或是依序點兩塊。拼對的會放進竹盤。';
+    document.getElementById('doneTitle').textContent=mode==='pic'?'六幅圖案，全部拼好了':'六款吉祥話，全部拼好了';
+    shuffle(items).forEach(function(it){
+      var el=document.createElement('div');
+      el.className='block';el.setAttribute('role','button');
+      if(it.pic){
+        el.classList.add('pic');
+        var im=document.createElement('img');im.src='pic-'+it.pic+'-'+it.side+'.png';im.alt='';im.draggable=false;
+        el.appendChild(im);el.setAttribute('aria-label','圖案的'+(it.side==='l'?'左':'右')+'半');
+      }else{el.textContent=it.ch;el.setAttribute('aria-label',it.ch);}
+      el.tabIndex=0;
+      var obj={el:el,ch:it.ch||'',p:it.p,gone:false};
+      el._o=obj;blocks.push(obj);board.appendChild(el);
+      bind(obj);
+    });
+  }
+
+  function clearSel(){if(selected){selected.el.classList.remove('sel');selected=null}}
+
+  function tryMatch(x,y){
+    if(x===y||x.gone||y.gone)return;
+    if(x.p===y.p){
+      x.gone=y.gone=true;
+      x.el.classList.remove('sel','drag','over');y.el.classList.remove('sel','drag','over');
+      x.el.style.transform='';y.el.style.transform='';
+      x.el.classList.add('gone');y.el.classList.add('gone');
+      clearSel();
+      if(!tray.querySelector('.chip'))tray.innerHTML='';
+      var chip=document.createElement('div');
+      if(mode==='pic'){
+        var k=PICS[x.p];
+        chip.className='chip pc';
+        chip.innerHTML='<span class="mini"><img src="pic-'+k+'-l.png" alt=""><img src="pic-'+k+'-r.png" alt=""></span>';
+        say('圖案拼好了，放進竹盤。');
+      }else{
+        var P=PAIRS[x.p];
+        chip.className='chip';chip.style.setProperty('--c',P.c);
+        chip.innerHTML='<i></i><span>'+P.w+'</span>';
+        say('「'+P.w+'」拼好了，放進竹盤。');
+      }
+      tray.appendChild(chip);
+      matched++;countEl.textContent=matched;
+      if(matched===PAIRS.length){
+        done.classList.add('show');
+        say('全部拼好了');
+        resetTimer=setTimeout(start,45000);
+      }
+    }else{
+      clearSel();
+      [x,y].forEach(function(o){o.el.classList.remove('shake');void o.el.offsetWidth;o.el.classList.add('shake');o.el.style.transform=''});
+      say(mode==='pic'?'這兩塊拼不成圖案，再找找。':'這兩塊拼不成詞，再找找。');
+    }
+  }
+
+  function bind(o){
+    var el=o.el, sx=0, sy=0, moved=false, active=false, pid=null;
+    function down(e){
+      if(o.gone)return;
+      if(e.button!==undefined&&e.button!==0)return;
+      active=true;moved=false;sx=e.clientX;sy=e.clientY;pid=e.pointerId;
+      try{el.setPointerCapture(pid)}catch(_){}
+      clearTimeout(resetTimer);
+    }
+    function move(e){
+      if(!active||e.pointerId!==pid)return;
+      var dx=e.clientX-sx, dy=e.clientY-sy;
+      if(!moved&&Math.hypot(dx,dy)>8){moved=true;el.classList.add('drag');el.classList.remove('sel')}
+      if(moved){
+        el.style.transform='translate('+dx+'px,'+dy+'px)';
+        var t=under(e.clientX,e.clientY);
+        blocks.forEach(function(b){b.el.classList.toggle('over',b===t&&!b.gone&&b!==o)});
+      }
+    }
+    function up(e){
+      if(!active||e.pointerId!==pid)return;
+      active=false;
+      try{el.releasePointerCapture(pid)}catch(_){}
+      if(moved){
+        var t=under(e.clientX,e.clientY);
+        blocks.forEach(function(b){b.el.classList.remove('over')});
+        el.classList.remove('drag');
+        if(t&&t!==o&&!t.gone){tryMatch(o,t)}else{el.style.transform=''}
+      }else{
+        if(selected===o){clearSel()}
+        else if(selected){var s=selected;tryMatch(s,o)}
+        else{selected=o;el.classList.add('sel')}
+      }
+    }
+    function under(x,y){
+      var prev=el.style.pointerEvents;el.style.pointerEvents='none';
+      var hit=document.elementFromPoint(x,y);el.style.pointerEvents=prev;
+      var b=hit&&hit.closest?hit.closest('.block'):null;
+      return b&&b._o?b._o:null;
+    }
+    el.addEventListener('pointerdown',down);
+    el.addEventListener('pointermove',move);
+    el.addEventListener('pointerup',up);
+    el.addEventListener('pointercancel',function(){active=false;el.classList.remove('drag');el.style.transform=''});
+    el.addEventListener('keydown',function(e){
+      if(e.key==='Enter'||e.key===' '){e.preventDefault();
+        if(selected===o)clearSel();else if(selected)tryMatch(selected,o);else{selected=o;el.classList.add('sel')}}
+    });
+  }
+
+  function setMode(m){
+    if(mode===m)return;mode=m;
+    document.getElementById('m-text').classList.toggle('on',m==='text');
+    document.getElementById('m-pic').classList.toggle('on',m==='pic');
+    document.getElementById('m-text').setAttribute('aria-pressed',m==='text');
+    document.getElementById('m-pic').setAttribute('aria-pressed',m==='pic');
+    start();
+  }
+  document.getElementById('m-text').addEventListener('click',function(){setMode('text')});
+  document.getElementById('m-pic').addEventListener('click',function(){setMode('pic')});
+  document.getElementById('reset').addEventListener('click',start);
+  document.getElementById('again').addEventListener('click',start);
+
+  document.getElementById('hint').addEventListener('click',function(){
+    var left=blocks.filter(function(b){return !b.gone});
+    if(!left.length)return;
+    var p=left[0].p;
+    left.filter(function(b){return b.p===p}).forEach(function(b){b.el.classList.remove('hint');void b.el.offsetWidth;b.el.classList.add('hint')});
+    say(mode==='pic'?'這兩塊可以拼成一幅圖。':'這兩塊可以湊成一個詞。');
+    clearTimeout(resetTimer);
+  });
+  (function(){
+    var track=document.getElementById('track'),dots=document.getElementById('dots');
+    var slides=[].slice.call(track.children),idx=0;
+    slides.forEach(function(_,i){var d=document.createElement('i');dots.appendChild(d)});
+    function setDots(){[].forEach.call(dots.children,function(d,i){d.classList.toggle('on',i===idx)})}
+    function go(i){idx=Math.max(0,Math.min(slides.length-1,i));slides[idx].scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});setDots()}
+    document.getElementById('gp').addEventListener('click',function(){go(idx-1)});
+    document.getElementById('gn').addEventListener('click',function(){go(idx+1)});
+    var tm;track.addEventListener('scroll',function(){clearTimeout(tm);tm=setTimeout(function(){
+      var c=track.scrollLeft+track.clientWidth/2,best=0,bd=1e9;
+      slides.forEach(function(sl,i){var m=sl.offsetLeft+sl.offsetWidth/2,d=Math.abs(m-c);if(d<bd){bd=d;best=i}});
+      idx=best;setDots()},80)});
+    setDots();
+    var lb=document.getElementById('lb'),lbi=document.getElementById('lbimg');
+    slides.forEach(function(sl){sl.addEventListener('click',function(){var im=sl.querySelector('img');lbi.src=im.src;lbi.alt=im.alt;lb.classList.add('show')})});
+    lb.addEventListener('click',function(){lb.classList.remove('show')});
+  })();
+  (function(){
+    var els=[].slice.call(document.querySelectorAll('.rv'));
+    function showAll(){els.forEach(function(e){e.classList.add('in')})}
+    if(!('IntersectionObserver' in window)){showAll();return}
+    var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.08});
+    els.forEach(function(e){io.observe(e)});
+    setTimeout(showAll,4000);
+  })();
+  start();
+
+  if('serviceWorker' in navigator){
+    window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});
+  }
+})();
+</script>
+</body>
+</html>
