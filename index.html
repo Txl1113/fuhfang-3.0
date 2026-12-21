@@ -287,7 +287,7 @@ a{color:inherit}
     <article class="sc"><div class="k">手感</div><h3>摸得到的材質</h3><p>松木的紋路，竹子的溫度，壓克力透出來的光。積木的邊角做成圓角，好握，也好放在手心。</p></article>
   </div>
   <div class="note-card rv">
-    <p>謝謝你願意坐下來玩。不用急，也不用贏。找到另一半，念一句吉祥話，把這份福氣疊高一點。</p>
+    <p>一方福氣，疊出吉祥。</p>
     <small>福方疊吉　敬上</small>
   </div>
 </div>
@@ -297,9 +297,9 @@ a{color:inherit}
 <style>
 #scenes{padding:72px 0}
 .gal{position:relative}
-.track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:4px}
-.track::-webkit-scrollbar{display:none}
-.slide{flex:0 0 min(86%,760px);min-width:0;scroll-snap-align:center;margin:0;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 12px 30px rgba(74,58,46,.12);cursor:zoom-in}
+.track{position:relative;perspective:1400px;overflow:hidden;touch-action:pan-y;-webkit-user-select:none;user-select:none;padding:10px 0 4px}
+.slide{position:absolute;left:50%;top:10px;width:min(66%,620px);margin:0;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 18px 40px rgba(74,58,46,.18);cursor:pointer;transition:transform .7s cubic-bezier(.25,.8,.25,1),opacity .6s ease,filter .6s ease;will-change:transform;backface-visibility:hidden}
+.slide.c{cursor:zoom-in}
 .slide .ph{aspect-ratio:1152/738;background:var(--pine)}
 .slide img{width:100%;height:100%;object-fit:cover}
 .slide figcaption{padding:14px 18px 16px}
@@ -319,7 +319,7 @@ a{color:inherit}
 <div class="wrap">
   <div class="sec-head rv">
     <h2>一起玩</h2>
-    <p>動手摸一摸，動腦想一想，旁邊有家人一起笑。左右滑動看更多，點圖片可以放大。</p>
+    <p>動手摸一摸，動腦想一想，旁邊有家人一起笑。左右滑動轉一轉，點中間的圖片可以放大。</p>
   </div>
   <div class="gal rv">
     <button class="gbtn p" id="gp" type="button" aria-label="上一張">‹</button>
@@ -350,7 +350,7 @@ footer .ig:active{transform:scale(.96)}
 <div class="wrap">
   <img src="logo.png" alt="福方疊吉">
   <p>動手・動腦・一起玩</p>
-  <p><a class="ig" href="https://www.instagram.com/ffs._.2026" target="_blank" rel="noopener">Instagram　@ffs._.2026</a></p>
+  <p><a class="ig" href="https://www.instagram.com/ffs._.2026" target="_blank" rel="noopener">Instagram　ffs._.2026</a></p>
 </div>
 </footer>
 
@@ -513,19 +513,40 @@ footer .ig:active{transform:scale(.96)}
   });
   (function(){
     var track=document.getElementById('track'),dots=document.getElementById('dots');
-    var slides=[].slice.call(track.children),idx=0;
-    slides.forEach(function(_,i){var d=document.createElement('i');dots.appendChild(d)});
-    function setDots(){[].forEach.call(dots.children,function(d,i){d.classList.toggle('on',i===idx)})}
-    function go(i){idx=Math.max(0,Math.min(slides.length-1,i));slides[idx].scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});setDots()}
-    document.getElementById('gp').addEventListener('click',function(){go(idx-1)});
-    document.getElementById('gn').addEventListener('click',function(){go(idx+1)});
-    var tm;track.addEventListener('scroll',function(){clearTimeout(tm);tm=setTimeout(function(){
-      var c=track.scrollLeft+track.clientWidth/2,best=0,bd=1e9;
-      slides.forEach(function(sl,i){var m=sl.offsetLeft+sl.offsetWidth/2,d=Math.abs(m-c);if(d<bd){bd=d;best=i}});
-      idx=best;setDots()},80)});
-    setDots();
+    var slides=[].slice.call(track.children),n=slides.length,idx=0,pause=0;
+    slides.forEach(function(_,i){var d=document.createElement('i');d.addEventListener('click',function(){go(i,1)});dots.appendChild(d)});
+    function layout(){
+      var w=track.clientWidth,gap=Math.min(w*.34,380);
+      slides.forEach(function(sl,i){
+        var o=((i-idx)%n+n)%n;if(o>n/2)o-=n;
+        var a=Math.abs(o),vis=a<=1;
+        sl.style.transform='translateX(-50%) translateX('+(o*gap)+'px) translateZ('+(-a*160)+'px) rotateY('+(-o*42)+'deg) scale('+(a===0?1:.86)+')';
+        sl.style.opacity=vis?(a===0?1:.75):0;
+        sl.style.filter=a===0?'none':'brightness(.92)';
+        sl.style.zIndex=10-a;sl.style.pointerEvents=vis?'auto':'none';
+        sl.classList.toggle('c',a===0);
+      });
+      [].forEach.call(dots.children,function(d,i){d.classList.toggle('on',i===idx)});
+    }
+    function fit(){track.style.height=(slides[0].offsetHeight+30)+'px';layout()}
+    function go(i,user){idx=((i%n)+n)%n;if(user)pause=Date.now()+12000;layout()}
+    document.getElementById('gp').addEventListener('click',function(){go(idx-1,1)});
+    document.getElementById('gn').addEventListener('click',function(){go(idx+1,1)});
+    var sx=null,moved=false;
+    track.addEventListener('pointerdown',function(e){sx=e.clientX;moved=false});
+    track.addEventListener('pointermove',function(e){if(sx!==null&&Math.abs(e.clientX-sx)>8)moved=true});
+    track.addEventListener('pointerup',function(e){
+      if(sx===null)return;var dx=e.clientX-sx;sx=null;
+      if(Math.abs(dx)>40){go(idx+(dx<0?1:-1),1)}
+    });
+    track.addEventListener('pointercancel',function(){sx=null});
+    window.addEventListener('resize',fit);
+    window.addEventListener('load',fit);
+    [].forEach.call(track.querySelectorAll('img'),function(im){im.addEventListener('load',fit)});
+    fit();
+    setInterval(function(){if(Date.now()>pause&&!document.hidden&&!lb.classList.contains('show'))go(idx+1)},4500);
     var lb=document.getElementById('lb'),lbi=document.getElementById('lbimg');
-    slides.forEach(function(sl){sl.addEventListener('click',function(){var im=sl.querySelector('img');lbi.src=im.src;lbi.alt=im.alt;lb.classList.add('show')})});
+    slides.forEach(function(sl,i){sl.addEventListener('click',function(){if(moved)return;if(i!==idx){go(i,1);return}var im=sl.querySelector('img');lbi.src=im.src;lbi.alt=im.alt;lb.classList.add('show');pause=Date.now()+12000})});
     lb.addEventListener('click',function(){lb.classList.remove('show')});
   })();
   (function(){

@@ -1,4 +1,4 @@
-const CACHE = 'fuhfang-v4';
+const CACHE = 'fuhfang-v6';
 const FILES = [
   './', './index.html', './manifest.json', './logo.png',
   './icon-192.png', './icon-512.png', './apple-touch-icon.png',
